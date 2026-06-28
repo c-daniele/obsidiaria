@@ -1,0 +1,12 @@
+{
+  "default_agent": "jarvis",
+  "permission": {
+    "task": {
+      "translator": "allow",
+      "archie": "allow",
+      "friday": "allow",
+      "melio": "allow",
+      "socrates": "allow"
+    }
+  }
+}

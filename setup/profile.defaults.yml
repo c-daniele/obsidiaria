@@ -1,0 +1,29 @@
+# ---------------------------------------------------------------------------
+# profile.defaults.yml — Immutable shipped defaults for the vault template.
+#
+# This file is the "factory reset" reference. DO NOT edit it.
+# To customize the vault, edit `profile.yml` (or run `/setup`), then run:
+#     node setup/apply-profile.mjs
+#
+# `apply-profile.mjs` rewrites the live config files by replacing the OLD
+# values (from the previous run, or these defaults on first run) with the NEW
+# values found in `profile.yml`. Keep each value distinctive.
+# ---------------------------------------------------------------------------
+
+# The principal: the person the vault belongs to.
+principal_name: "Daniel Lacemore"        # full name (also used in `owner:` fields)
+principal_short_name: "Daniel"           # how the agents address you (usually the first name)
+principal_role: "management consultant"  # your role/title
+principal_org_type: "a professional services firm"  # org type (no real company name)
+
+# Working language for the agents (notes, replies, deliverables).
+primary_language: "English"
+
+# One-line description of what you deliver. Feeds the persona and Archie's framing.
+domain_summary: "data platform and generative-AI delivery"
+
+# Vocabulary specific to your organization.
+project_code_label: "WBS"                # how you label a project identifier code
+
+# Absolute path to your vault on disk (used in the markitdown example for PDFs).
+vault_abs_path: "/path/to/your/vault"

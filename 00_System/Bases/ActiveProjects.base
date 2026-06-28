@@ -1,0 +1,37 @@
+filters:
+  and:
+    - file.folder == "03_Projects"
+    - type == "project"
+    - status == "active"
+properties:
+  file.name:
+    displayName: Project
+  note.status:
+    displayName: Status
+views:
+  - type: table
+    name: Active Projects
+    groupBy:
+      property: priority
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - health
+      - priority
+      - Client
+      - next_milestone
+      - last_update
+    sort:
+      - property: last_update
+        direction: DESC
+  - type: cards
+    name: View
+    groupBy:
+      property: priority
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - last_update
+    cardSize: 350

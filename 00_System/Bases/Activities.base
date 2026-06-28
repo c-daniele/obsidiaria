@@ -1,0 +1,99 @@
+filters:
+  and:
+    - file.folder == "04_Activities"
+    - type == "activity"
+formulas:
+  days_to_due: if(due_date, (date(due_date) - today()).days, "")
+properties:
+  file.name:
+    displayName: Activity
+  status:
+    displayName: Status
+  client:
+    displayName: Client
+  project:
+    displayName: Project
+  priority:
+    displayName: Priority
+  start_date:
+    displayName: Start
+  due_date:
+    displayName: Due
+  waiting_for:
+    displayName: Waiting for
+  recurrence:
+    displayName: Recurrence
+  owner:
+    displayName: Owner
+  formula.days_to_due:
+    displayName: Days to due
+views:
+  - type: table
+    name: Ongoing
+    filters:
+      and:
+        - status == "ongoing"
+    order:
+      - file.name
+      - client
+      - project
+      - priority
+      - due_date
+      - formula.days_to_due
+      - owner
+    sort:
+      - property: priority
+        direction: ASC
+      - property: due_date
+        direction: ASC
+    cardSize: 140
+    markers: number
+  - type: table
+    name: On-Hold
+    filters:
+      and:
+        - status == "on-hold"
+    order:
+      - file.name
+      - client
+      - project
+      - priority
+      - waiting_for
+      - due_date
+    sort:
+      - property: priority
+        direction: ASC
+  - type: table
+    name: Recurring
+    filters:
+      and:
+        - file.hasTag("recurring")
+        - status != "completed"
+        - status != "cancelled"
+    order:
+      - file.name
+      - client
+      - project
+      - status
+      - recurrence
+      - due_date
+    sort:
+      - property: client
+        direction: ASC
+  - type: table
+    name: All
+    order:
+      - file.name
+      - status
+      - client
+      - project
+      - priority
+      - due_date
+    sort:
+      - property: status
+        direction: ASC
+      - property: priority
+        direction: ASC
+  - type: cards
+    name: View
+    cardSize: 470

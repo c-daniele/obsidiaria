@@ -1,0 +1,26 @@
+# ---------------------------------------------------------------------------
+# profile.yml — Your live vault profile.
+#
+# Edit the values below (or run the `/setup` wizard) and then run:
+#     node setup/apply-profile.mjs
+#
+# The script replaces the PREVIOUS values with the ones here, across the whole
+# vault config (AGENTS.md, System Guide, agent prompts, commands, templates).
+# It then re-runs the agent sync so Claude Code and Kilo stay aligned.
+#
+# Tip: keep each value distinctive so the replacement is unambiguous.
+# Reset to factory defaults at any time with: node setup/apply-profile.mjs --defaults
+# ---------------------------------------------------------------------------
+
+principal_name: "Daniel Lacemore"
+principal_short_name: "Daniel"
+principal_role: "management consultant"
+principal_org_type: "a professional services firm"
+
+primary_language: "English"
+
+domain_summary: "data platform and generative-AI delivery"
+
+project_code_label: "WBS"
+
+vault_abs_path: "/path/to/your/vault"

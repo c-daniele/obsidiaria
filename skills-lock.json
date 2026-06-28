@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "skills": {
+    "doc-coauthoring": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/doc-coauthoring/SKILL.md"
+    },
+    "html-ppt": {
+      "source": "lewislulu/html-ppt-skill",
+      "sourceType": "github",
+      "skillPath": "SKILL.md"
+    },
+    "univer-cli": {
+      "source": "dream-num/skills",
+      "sourceType": "github",
+      "skillPath": "skills/univer-cli/SKILL.md"
+    },
+    "write-well": {
+      "source": "4thel00z/write-well",
+      "sourceType": "github",
+      "skillPath": "skills/write-well/SKILL.md"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+# OS noise
+.DS_Store
+**/.DS_Store
+
+# Obsidian local UI state (keep the rest of .obsidian if you want to share plugin config)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# Dependencies
+node_modules/
+**/node_modules/
+**/package-lock.json
+**/bun.lock
+
+# Setup wizard local state (snapshot of the last applied profile)
+setup/.profile.prev.yml
+
+# Backups / runtime artifacts
+*.bak-*

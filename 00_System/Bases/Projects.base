@@ -1,0 +1,46 @@
+columns:
+  name:
+    visible: true
+    width: 200
+  wbs:
+    visible: true
+    width: 100
+  status:
+    visible: true
+    width: 100
+  health:
+    visible: true
+    width: 80
+  priority:
+    visible: true
+    width: 80
+  client:
+    visible: true
+    width: 150
+  next_milestone:
+    visible: true
+    width: 120
+  last_update:
+    visible: true
+    width: 120
+  balance:
+    visible: true
+    width: 100
+config:
+  source: folder
+  folder: 03_Projects
+  filters:
+    - field: type
+      operator: is
+      value: project
+  sort:
+    field: priority
+    order: asc
+filters:
+  and:
+    - file.folder == "03_Projects"
+views:
+  - type: table
+    name: Portfolio
+  - type: table
+    name: Needs Attention
