@@ -290,6 +290,10 @@ The configuration of agents and commands has **a single authoritative source: `.
 - `.opencode/.prompts/<name>.md` — the prompt body of each agent
 - `.opencode/commands/<name>.md` — the body of the slash commands
 
+Directly selectable agents:
+- **Jarvis** — the default agent for operational vault management, routines and deliverable coordination.
+- **Socrates** — directly selectable agent for dialogic brainstorming. It can read the vault as context, but it does not modify files, does not create tasks and does not automatically turn ideas into activities. It favors progressive questions and understandable language; it converges only on Daniel's explicit request.
+
 The **Kilo** (`.kilo/`) and **Claude Code** (`.claude/`, `CLAUDE.md`) configs are **generated automatically** and must never be edited by hand (they carry an `AUTO-GENERATED` header).
 
 **Operating rule:** every change to prompts, agents or commands is made only in `.opencode/`; then regenerate with:

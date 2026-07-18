@@ -51,6 +51,7 @@ const agents = Object.entries(agentsCfg).map(([name, cfg]) => ({
   mode: cfg.mode,
   description: cfg.description ?? "",
   temperature: cfg.temperature,
+  color: cfg.color,
   permission: cfg.permission ?? {},
   body: promptBody(cfg.prompt),
 }));
@@ -63,8 +64,14 @@ const commands = readdirSync(commandsDir)
     return { name: basename(f, ".md"), description: fm.description ?? "", body };
   });
 
-const subagents = agents.filter((a) => a.mode === "subagent");
-const primary = agents.find((a) => a.mode === "primary");
+// `all` makes an agent both directly selectable and invocable as a subagent.
+// The default remains whatever is declared explicitly in opencode.json.
+const subagents = agents.filter((a) => a.mode === "subagent" || a.mode === "all");
+const primary = agents.find((a) => a.name === ocConfig.default_agent);
+
+if (!primary || (primary.mode !== "primary" && primary.mode !== "all")) {
+  throw new Error(`Invalid or non-primary default_agent: ${ocConfig.default_agent}`);
+}
 
 // --- helpers ----------------------------------------------------------------
 
@@ -81,9 +88,27 @@ function resetDir(d) {
 // Map opencode permission -> set of Claude tools (only for read-only agents)
 function claudeTools(agent) {
   if (agent.permission?.edit === "deny" || agent.permission?.bash === "deny") {
-    return "Read, Glob, Grep, WebSearch, WebFetch, Task";
+    const tools = ["Read", "Glob", "Grep", "WebSearch", "WebFetch"];
+    if (agent.permission?.task !== "deny") tools.push("Task");
+    return tools.join(", ");
   }
   return null; // inherits all tools
+}
+// Serialize an object (possibly nested) as a YAML block, for the `permission`
+// field of Kilo's agent frontmatter.
+function toYamlBlock(obj, indent = 1) {
+  const pad = "  ".repeat(indent);
+  const lines = [];
+  for (const [k, v] of Object.entries(obj)) {
+    const key = /^[\w-]+$/.test(k) ? k : JSON.stringify(k);
+    if (v && typeof v === "object" && !Array.isArray(v)) {
+      lines.push(`${pad}${key}:`);
+      lines.push(toYamlBlock(v, indent + 1));
+    } else {
+      lines.push(`${pad}${key}: ${yamlEscape(String(v))}`);
+    }
+  }
+  return lines.join("\n");
 }
 // Per-tool tool-name remapping. The source prompts use OpenCode's name for the
 // interactive question tool (`question`). Kilo uses the same name. Claude Code
@@ -96,8 +121,15 @@ resetDir(p(".kilo/agent"));
 resetDir(p(".kilo/command"));
 
 for (const a of agents) {
-  const fm = [`---`, `description: ${yamlEscape(a.description)}`, `mode: ${a.mode}`, `---`].join("\n");
-  writeFileSync(p(".kilo/agent", `${a.name}.md`), `${fm}\n${GEN_MARK}\n\n${a.body}\n`);
+  const fmLines = [`---`, `description: ${yamlEscape(a.description)}`, `mode: ${a.mode}`];
+  if (a.temperature !== undefined) fmLines.push(`temperature: ${a.temperature}`);
+  if (a.color) fmLines.push(`color: ${yamlEscape(a.color)}`);
+  if (a.permission && Object.keys(a.permission).length > 0) {
+    fmLines.push(`permission:`);
+    fmLines.push(toYamlBlock(a.permission));
+  }
+  fmLines.push(`---`);
+  writeFileSync(p(".kilo/agent", `${a.name}.md`), `${fmLines.join("\n")}\n${GEN_MARK}\n\n${a.body}\n`);
 }
 for (const c of commands) {
   const fm = [`---`, `description: ${yamlEscape(c.description)}`, `agent: ${primary.name}`, `---`].join("\n");

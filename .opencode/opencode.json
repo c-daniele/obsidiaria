@@ -40,13 +40,16 @@
       "prompt": "{file:./.prompts/melio.md}"
     },
     "socrates": {
-      "mode": "subagent",
-      "description": "Critical brainstorming and research agent: explores alternatives, evaluates options, gathers evidence and supports decisions before notes are edited or deliverables produced.",
-      "temperature": 0.4,
+      "mode": "all",
+      "description": "Directly selectable agent dedicated to dialogic brainstorming: it develops ideas through progressive questions and understandable language, without modifying the vault.",
+      "temperature": 0.6,
+      "color": "#D97706",
       "prompt": "{file:./.prompts/socrates.md}",
       "permission": {
         "edit": "deny",
         "bash": "deny",
+        "task": "deny",
+        "todowrite": "deny",
         "websearch": "allow",
         "webfetch": "allow"
       }

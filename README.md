@@ -52,12 +52,12 @@ All of it obeys one rule — the **anti-scatter principle: a piece of informatio
 
 ## The agents
 
-One primary orchestrator delegates to four specialists. The codenames are deliberate and memorable; here's what each one does:
+One primary orchestrator delegates to four specialists, plus a directly selectable brainstorming partner. The codenames are deliberate and memorable; here's what each one does:
 
 | Codename | Role | When it runs |
 |---|---|---|
 | **Jarvis** | Primary orchestrator — runs the vault, the daily routines, and delegates | Always on; your main interlocutor |
-| **Socrates** | Critical brainstorming & research (read-only, can't edit the vault) | Before a decision: explore options, weigh trade-offs, gather evidence |
+| **Socrates** | Dialogic brainstorming partner (read-only, can't edit the vault) — directly selectable | To think an idea through: progressive questions, plain language, converges only when you ask |
 | **Archie** | Solution architect / technical writer | Produce client-facing deliverables: proposals, solution designs, estimates |
 | **Friday** | Presentation builder (HTML/CSS decks) | Turn a deliverable into a slide deck |
 | **Melio** | Vault gardener | Improve structure, naming, templates, views — keep the system tidy |
@@ -91,7 +91,7 @@ The complete property schema and conventions are in **`00_System/System Guide.md
 In practice the loop is small and repeatable:
 
 - **Morning — `/obs.morning`.** The agent reads yesterday's note, scans your ongoing Activities, surfaces open tasks and blockers, and proposes a Top-3 + focus for the day (it asks you to confirm).
-- **Through the day — just capture.** Meeting notes, ideas, follow-ups → `Cmd/Ctrl + N` → Inbox, and keep moving. Don't stop to file. Need a structured minute on the spot? `/obs.meeting`. Want to think a decision through first? Hand it to **Socrates** (read-only brainstorming).
+- **Through the day — just capture.** Meeting notes, ideas, follow-ups → `Cmd/Ctrl + N` → Inbox, and keep moving. Don't stop to file. Need a structured minute on the spot? `/obs.meeting`. Want to think a decision through first? Talk to **Socrates** directly (read-only, dialogic brainstorming).
 - **End of day — `/obs.eod`.** The agent empties the Inbox into the right Activities, checks off finished tasks, closes resolved open points, updates deliverables and projects, and writes the day's summary. The vault is clean again — and you filed nothing.
 - **Weekly — `/obs.weekly`.** A retrospective over the week: stagnant open points, overdue tasks, project health, and the priorities for the week ahead.
 
